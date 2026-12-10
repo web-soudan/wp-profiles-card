@@ -23,8 +23,6 @@
     "gray-matter": "^4.0.3",
     "http-errors": "~2.0.0",
     "markdown-it": "^14.1.0",
-    "morgan": "~1.10.0",
-    "node-font2base64": "^0.9.2",
-    "node-html-to-image": "^5.0.0"
+    "morgan": "~1.12.1"
   }
 }
