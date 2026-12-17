@@ -1,28 +1,25 @@
 {
-  "name": "wp-profile-cards",
-  "version": "1.0.1",
-  "description": "",
+  "name": "wp-profiles-card",
+  "version": "2.0.0",
+  "description": "WordPress.org profile card as SVG, running on Cloudflare Workers",
   "private": true,
-  "main": "app.js",
+  "type": "module",
+  "main": "src/index.js",
   "scripts": {
-    "start": "npx nodemon ./bin/www",
+    "build": "node scripts/build-generated.mjs",
+    "dev": "npm run build && wrangler dev",
+    "start": "npm run dev",
+    "deploy": "npm run build && wrangler deploy",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "axios": "^1.9.0",
-    "canvas": "^3.1.0",
     "cheerio": "^1.0.0",
-    "cookie-parser": "~1.4.7",
-    "cors": "^2.8.5",
-    "debug": "~4.4.1",
-    "dotenv": "^16.5.0",
-    "ejs": "~3.1.10",
-    "express": "~5.1.0",
-    "gray-matter": "^4.0.3",
-    "http-errors": "~2.0.0",
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
     "markdown-it": "^14.1.0",
-    "morgan": "~1.12.1"
+    "wrangler": "^4.0.0"
   }
 }

@@ -1,31 +1,46 @@
-const fs = require('fs');
-const http = require('https');
+/**
+ * プロフィールカードの SVG を組み立てる。
+ *
+ * 移行前はバッジアイコンを fs.readFileSync でファイルから読んでいた。
+ * Workers ではファイルシステムが使えないため、ビルド時に生成した
+ * src/generated/badge-icons.js から引く。CSS とレイアウトは移行前のまま。
+ */
+
+import { BADGE_ICONS } from '../generated/badge-icons.js';
+import { escapeXml } from './escape.js';
 
 /**
- * 
- * @param {WordPress profile username} username 
- * @param {Real name} name 
- * @param {User initials} initials 
- * @param {Date of membership} membersince 
- * @param {Avatar code in 64} avatar64 
- * @param {Formatted badges list} badges 
- * @param {Dynamic height value for the card based on content} dynHeight 
- * @param {Display header section} displayHeader 
- * @param {Header color} headerColor
- * @param {Name color} nameColor
- * @param {Subheader color} subHeaderColor
- * @param {Badge label color} badgeLabelColor
- * @param {Foreground color} foreground
- * @param {Link to the user profile} linkProfile
- * @param {Display avatar} displayAvatar
-
- * @returns SVG code with the user profile card
+ * カード本体の SVG を返す。
+ *
+ * @param {string} username        WordPress profile username
+ * @param {string} name            Real name
+ * @param {string} initials        User initials
+ * @param {string} membersince     Date of membership
+ * @param {string} avatar64        Avatar code in 64
+ * @param {string} badges          Formatted badges list
+ * @param {number} dynHeight       Dynamic height value for the card based on content
+ * @param {string} displayHeader   Display header section
+ * @param {string} headerColor     Header color
+ * @param {string} nameColor       Name color
+ * @param {string} subHeaderColor  Subheader color
+ * @param {string} badgeLabelColor Badge label color
+ * @param {string} foreground      Foreground color
+ * @param {string} linkProfile     Link to the user profile
+ * @param {string} displayAvatar   Display avatar
+ * @returns {string} SVG code with the user profile card
  */
-function renderCard(username, name, initials, membersince, avatar64, badges, dynHeight, displayHeader, headerColor, nameColor, subHeaderColor, badgeLabelColor, foreground, linkProfile, displayAvatar) {
+export function renderCard(username, name, initials, membersince, avatar64, badges, dynHeight, displayHeader, headerColor, nameColor, subHeaderColor, badgeLabelColor, foreground, linkProfile, displayAvatar) {
+
+	// WordPress.org 由来の値は SVG へ入れる前にエスケープする。
+	// 表示名に & が含まれるだけで SVG がパースエラーになるため。
+	const safeUsername    = escapeXml(username);
+	const safeName        = escapeXml(name);
+	const safeInitials    = escapeXml(initials);
+	const safeMembersince = escapeXml(membersince);
 
 	let htmlResult =  `
 <svg width="500" height="${dynHeight}" viewBox="0 0 500 ${dynHeight}" fill="none" xmlns="http://www.w3.org/2000/svg" overflow="visible">
-<title property="dc:title">${name} Profile</title>
+<title property="dc:title">${safeName} Profile</title>
 <style type="text/css" >
 <![CDATA[
 svg .card-box {
@@ -567,22 +582,22 @@ svg .card-box {
 ]]>
 </style>
 
-	${('true' === linkProfile) ? `<a xlink:href="https://profiles.wordpress.org/${username}/" target="_blank" xmlns:xlink="http://www.w3.org/1999/xlink">` : ''}
+	${('true' === linkProfile) ? `<a xlink:href="https://profiles.wordpress.org/${safeUsername}/" target="_blank" xmlns:xlink="http://www.w3.org/1999/xlink">` : ''}
 	<rect class="card-box" x="0" y="0" rx="4.5" height="99%" stroke="#e4e2e2" width="99%" stroke-opacity="1" />
     ${('true' === displayHeader) ? `<g xmlns="http://www.w3.org/2000/svg" class="card-title" transform="translate(25, 35)">
         ${('true' === displayAvatar) ? `<g transform="translate(0, -15)">
 			<svg width="100" height="100">
 				<circle cx="50" cy="50" r="50%" stroke="#e4e2e2" fill="#ffffff" stroke-opacity="1" />
-				<text x="26" y="63" class="initials">${initials}</text>
+				<text x="26" y="63" class="initials">${safeInitials}</text>
 				<image x="0" y="0" href="${avatar64}" height="100" width="100" style="clip-path: inset(2px 2px round 50%);" stroke="#e4e2e2" stroke-opacity="1" />
 			</svg>
         </g>` : ''}
         <g transform="translate(${('true' === displayAvatar) ? '110, 5' : '0, 5'})">
     		<text x="0" y="0">
 				<tspan x="0" y="0" class="subtitle">WordPress Activity</tspan>	
-				<tspan x="0" y="25" class="name">${name}</tspan>
-				<tspan x="0" y="45" class="subheader">User: @${username}</tspan>
-				<tspan x="0" y="65" class="subheader">Member Since: ${membersince}</tspan>
+				<tspan x="0" y="25" class="name">${safeName}</tspan>
+				<tspan x="0" y="45" class="subheader">User: @${safeUsername}</tspan>
+				<tspan x="0" y="65" class="subheader">Member Since: ${safeMembersince}</tspan>
 			</text>
         </g>
     </g>` : ''}
@@ -598,12 +613,13 @@ return htmlResult;
 }
 
 /**
- * 
- * @param {Badges HTML element} badges
- * @param {displayBadges} display or not the badges
- * @returns HTML list code with the badges and labels.
+ * バッジ一覧の SVG を組み立てる。
+ *
+ * @param {Array<{class: string, name: string}>} badges        Badges HTML element
+ * @param {string}                               displayBadges display or not the badges
+ * @returns {string} HTML list code with the badges and labels.
  */
-async function renderBadgesSVG(badges, displayBadges) {
+export function renderBadgesSVG(badges, displayBadges) {
     let htmlResult      = '';
     let elementPostionY = 2;
     let itemCount       = 0;
@@ -616,20 +632,18 @@ async function renderBadgesSVG(badges, displayBadges) {
         // Remove "has-overlay" from the class name if it exists.
         iconClass = iconClass.replace('has-overlay', '').trim();
 
-        badgeClass = iconClass.substring(iconClass.lastIndexOf("badge"), iconClass.lastIndexOf(" ")).replace(' ', '-');
-        dashClass = iconClass.substring(iconClass.lastIndexOf("dashicons"), iconClass.length).replace(' ', '-');
-        const iconPath = `./public/images/svg/${dashClass}.svg`;
+        const dashClass = iconClass.substring(iconClass.lastIndexOf("dashicons"), iconClass.length).replace(' ', '-');
 
         htmlResult += `
         <g transform="translate(${elementPostionX}, ${elementPostionY})" class="col">
             <g class="achievement" style="animation-delay: 450ms" transform="translate(25, 0)">
-                <svg viewBox="0 0 24 24" width="24" height="24" overflow="visible" class="${iconClass}">
+                <svg viewBox="0 0 24 24" width="24" height="24" overflow="visible" class="${escapeXml(iconClass)}">
                     <circle cx="12" cy="12" r="50%" />
                     <g transform="scale(0.65)" style="transform-origin: center;">
-                        ${fs.readFileSync(iconPath, { encoding: 'utf8', flag: 'r' })}
+                        ${getBadgeIcon(dashClass)}
                     </g>
                 </svg>
-                <text class="label  bold" x="35" y="17">${badgeName}</text>
+                <text class="label  bold" x="35" y="17">${escapeXml(badgeName)}</text>
             </g>
         </g>`;
 
@@ -639,4 +653,23 @@ async function renderBadgesSVG(badges, displayBadges) {
     return ('true' === displayBadges) ? htmlResult : '';
 }
 
-module.exports = { renderBadgesSVG, renderCard };
+/**
+ * バッジアイコンの SVG を返す。
+ *
+ * WordPress.org に新しいバッジが増えると、対応する SVG がまだリポジトリに無い状態が
+ * 起こりうる。移行前はここで例外が投げられてカード全体が落ちていたので、
+ * 見つからない場合は空にしてカードだけは表示できるようにする。
+ *
+ * @param {string} dashClass アイコンのクラス名（= ファイル名から .svg を除いたもの）。
+ * @returns {string} インライン SVG。該当が無ければ空文字。
+ */
+function getBadgeIcon(dashClass) {
+    const icon = BADGE_ICONS[dashClass];
+
+    if (undefined === icon) {
+        console.warn(`Badge icon not found: ${dashClass}`);
+        return '';
+    }
+
+    return icon;
+}

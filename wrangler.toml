@@ -1,0 +1,30 @@
+name = "wp-profiles-card"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+# cheerio と Buffer のために必要。将来 HTMLRewriter へ置き換えたら外せる。
+compatibility_flags = ["nodejs_compat"]
+
+# assets/static/** が /static/** として配信される。
+[assets]
+directory = "./assets"
+binding = "ASSETS"
+
+# スクレイピング結果（プロフィール + avatar の data URI）のキャッシュ。
+# `wrangler kv namespace create PROFILE_CACHE` で作成した id を入れる。
+[[kv_namespaces]]
+binding = "PROFILE_CACHE"
+id = "<本番の namespace id を設定してください>"
+preview_id = "<preview の namespace id を設定してください>"
+
+[observability]
+enabled = true
+
+[vars]
+# 空のままなら、リクエストの Host からサイト URL を組み立てる。
+# 独自ドメイン割り当て後に固定したい場合のみ設定する（例 "https://cards.example.com"）。
+SITE_URL = ""
+
+# 独自ドメインを割り当てたら有効化する。
+# [[routes]]
+# pattern = "cards.example.com"
+# custom_domain = true

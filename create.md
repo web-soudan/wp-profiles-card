@@ -1,4 +1,4 @@
-<script async src="../static/javascript/create.js"></script>
+<script async src="/static/javascript/create.js"></script>
 
 # Create Your Card
 
@@ -90,14 +90,14 @@ Select the options below and build your card.
 
   <h2>Profile Card</h2>
   <div id="profileCard">
-    <img src="static/images/loader.svg" class="loader" />
+    <img src="/static/images/loader.svg" class="loader" />
     <div class="value">  
     </div>
   </div>
 
   <h2>Profile Card URL</h2>
   <div class="link" id="profileCardUrl">
-    <img src="static/images/loader.svg" class="loader" />
+    <img src="/static/images/loader.svg" class="loader" />
     <div class="value">  
     </div>
     <button type="button" onclick='copyText("profileCardUrl");'>Copy</button>
@@ -106,7 +106,7 @@ Select the options below and build your card.
 
   <h2>Markdown Format</h2>
   <div class="link" id="profileCardMarkdown">
-    <img src="static/images/loader.svg" class="loader" />
+    <img src="/static/images/loader.svg" class="loader" />
     <div class="value">
     </div>
     <button type="button" onclick='copyText("profileCardMarkdown");'>Copy</button>
@@ -115,7 +115,7 @@ Select the options below and build your card.
 
   <h2>JSON Format</h2>
   <div class="link" id="profileCardJSON">
-    <img src="static/images/loader.svg" class="loader" />
+    <img src="/static/images/loader.svg" class="loader" />
     <div class="value">
     </div>
     <button type="button" onclick='copyText("profileCardJSON");'>Copy</button>

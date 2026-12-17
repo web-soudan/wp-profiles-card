@@ -2,8 +2,8 @@
 
   window.onload = init;
 
-  const domain = "https://cardpress.us/";
-//   const domain = "http://127.0.0.1:3000/";
+  // 配信先ドメインを埋め込まず、開いているページのオリジンをそのまま使う。
+  const domain = window.location.origin + "/";
 
   function init(){
 
@@ -156,7 +156,7 @@
             if (linkProfile === "on") {
                 linkProfile = "https://profile.wordpress.org/" + username;
             } else {
-                linkProfile = "https://cardpress.us/";
+                linkProfile = domain;
             }
 
             (async () => await (await fetch(url)).json())()
