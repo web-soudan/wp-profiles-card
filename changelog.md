@@ -2,6 +2,18 @@
 
 ### Changelog
 
+**Unreleased**
+
+- NEW Runs on Cloudflare Workers — no server, no disk cache
+- NEW `Cache-Control` headers on `/card` and `/json`
+- FIX Cards no longer stay stale forever: profile data is refreshed every 6 hours
+- FIX `/card` without a username returns 400 instead of failing with a server error
+- FIX Color parameters are validated as HEX values and fall back to the default when invalid
+- FIX Names and badge labels containing `&` no longer break the SVG
+- FIX A badge whose icon is not bundled yet no longer breaks the whole card
+- REMOVED `/users` endpoint, which listed every cached user without authentication
+- REMOVED Google Analytics tracking
+
 **1.0.8** (8/27/2025)
 - [FIX Added missing Core AI Contributor and Core AI Team badges](https://github.com/donini/wp-profiles-card/issues/23)
 

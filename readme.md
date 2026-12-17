@@ -2,36 +2,35 @@
 
 Have you considered sharing your public <a href="https://wordpress.org/" target="_blank">WordPress.org</a> profile? You can now present it in a card format that showcases your achievements. This card displays your avatar, name, badges, and more.
 
-<a href="https://cardpress.us/" target="_blank">CardPress</a> was developed for the community to highlight your accomplishments. It creates an image that can be easily shared using a URL or Markdown. Additionally, it fully supports <a href="https://docs.github.com/en/get-started/start-your-journey/setting-up-your-profile#adding-a-profile-readme" target="_blank">GitHub profile pages.</a>
+CardPress creates an image that can be easily shared using a URL or Markdown. Additionally, it fully supports <a href="https://docs.github.com/en/get-started/start-your-journey/setting-up-your-profile#adding-a-profile-readme" target="_blank">GitHub profile pages.</a>
 
 ## Contents
 - [Profile Wizard](#profile-wizard)
 - [Accessing Card](#accessing-card)
     - [Parameters](#parameters)
 - [JSON Data](#json-data)
+- [Self-hosting](#self-hosting)
 - [Collaborate](#collaborate---report-issues--suggestions-)
 - [Changelog](#stay-updated-with-our-changelog-)
-- [Recognition](#wordpress-team-recognition-)
-- [Support this Project](#support-this-project-️)
 
 ## Profile Wizard 🆕
 
-Easily craft a personalized profile card — pick your colors, control what’s visible, and share it anywhere with a link, Markdown, JSON, or a ready-to-save image. Check out here <a href="https://cardpress.us/create">CardPress Profile Creator</a>.
+Easily craft a personalized profile card — pick your colors, control what’s visible, and share it anywhere with a link, Markdown, JSON, or a ready-to-save image. Check out here <a href="{{SITE_URL}}/create">CardPress Profile Creator</a>.
 
 ## Accessing Card
 To access your card, reach the link below and replace the username with your WordPress profile name.
 
 ```md
-https://www.cardpress.us/card?username=[YOUR_USERNAME_HERE]
+{{SITE_URL}}/card?username=[YOUR_USERNAME_HERE]
 ```
 
 If you want to use your card in a markdown file, just copy & paste the code below, by putting your WordPress username into the username variable.
 
 ```md
-[![Rodrigo's WordPress Activity](https://www.cardpress.us/card?username=rodrigodonini&badges=true)](https://www.cardpress.us/)
+[![My WordPress Activity]({{SITE_URL}}/card?username=[YOUR_USERNAME_HERE]&badges=true)]({{SITE_URL}}/)
 ```
 
-![CardPress Example](https://www.cardpress.us/static/images/CardExample.jpg "CardPress Example")
+![CardPress Example]({{SITE_URL}}/static/images/CardExample.jpg "CardPress Example")
 
 
 #### Parameters
@@ -46,14 +45,14 @@ If you want to use your card in a markdown file, just copy & paste the code belo
 - **badgeLabelColor** [HEX COLOR] default value _23282D_
 - **foreground** [HEX COLOR] default value _FFFFFF_
 
-## JSON Data
+Colors are validated as HEX values without the leading `#`. Anything else falls back to the default.
 
-Want to display WordPress profiles differently? No problem—just fetch the data using the JSON results.
+## JSON Data
 
 Want to customize how WordPress profiles are displayed? No worries! You can access the profile information using the JSON data output. This means you’re free to use the data in your own layout, design, or even integrate it into another system—whatever works best for your needs. Usage below:
 
 ```md
-https://www.cardpress.us/json?username=[YOUR_USERNAME_HERE]
+{{SITE_URL}}/json?username=[YOUR_USERNAME_HERE]
 ```
 
 ### JSON Data Output Format
@@ -96,26 +95,15 @@ https://www.cardpress.us/json?username=[YOUR_USERNAME_HERE]
 }
 ```
 
-## Social Share
+## Self-hosting
 
-Show off your WordPress skills — share your CardPress profile with the world using the tag #cardpress! 🌍✨ 
+This fork runs on Cloudflare Workers. See <a href="https://github.com/web-soudan/wp-profiles-card/blob/main/docs/deployment.md" target="_blank">docs/deployment.md</a> for local development and deployment, and <a href="https://github.com/web-soudan/wp-profiles-card/blob/main/docs/cloudflare-migration-plan.md" target="_blank">docs/cloudflare-migration-plan.md</a> for the architecture behind it.
 
 ## Collaborate - Report Issues & Suggestions 💪
 
-This is our project — built for the community — and there’s always room for improvement. The source code is available on <a href="https://github.com/donini/wp-profiles-card" target="_blank">GitHub</a>, so feel free to check it out. If you come across any bugs or have suggestions to enhance the tool, you can report them <a href="https://github.com/donini/wp-profiles-card/issues/new" target="_blank">here</a>. Just make sure to check if the issue hasn’t already been <a href="https://github.com/donini/wp-profiles-card/issues" target="_blank">reported</a>.
+This is a fork of <a href="https://github.com/donini/wp-profiles-card" target="_blank">donini/wp-profiles-card</a>, originally built for the WordPress community. If you find a bug in the card itself, please check whether it should be reported <a href="https://github.com/donini/wp-profiles-card/issues" target="_blank">upstream</a> first. Issues specific to this deployment go to <a href="https://github.com/web-soudan/wp-profiles-card/issues" target="_blank">our issue tracker</a>.
 
 ## Stay Updated with Our Changelog 📢
 
-Stay up to date with the latest features, fixes, and improvements in CardPress.
-Check out the full changelog <a href="https://cardpress.us/changelog">here</a> to see what’s new!
-
-## WordPress Team Recognition 🩵
-
-It is beautful to see so many users sharing their profiles through it. Thanks so much for the mention — CardPress was created for the community, and we truly appreciate the support! 🫶
-
-<blockquote class="twitter-tweet" data-cards="hidden" data-dnt="true" align="center"><p lang="en" dir="ltr">Show off your <a href="https://t.co/B0aO4F9PVs">https://t.co/B0aO4F9PVs</a> achievements with CardPress. Created by WordPress contributor <a href="https://twitter.com/donini?ref_src=twsrc%5Etfw">@donini</a>, this simple tool creates shareable cards highlighting your badges, contributions, and profile, perfect for GitHub, portfolios, or blogs. Generate your card today at…</p>&mdash; WordPress (@WordPress) <a href="https://twitter.com/WordPress/status/1928557192619204767?ref_src=twsrc%5Etfw">May 30, 2025</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-## Support this Project ☕️
-Together, we can keep this service running for the community, and all donations raised will go towards keeping this service running, such as hosting costs. ☕️
-<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="cardpress" data-color="#252525" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#ffffff" data-font-color="#ffffff" data-coffee-color="#FFDD00" ></script>
+Stay up to date with the latest features, fixes, and improvements.
+Check out the full changelog <a href="{{SITE_URL}}/changelog">here</a> to see what’s new!
